@@ -23,6 +23,13 @@ jobs:
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/')
         run: |
           echo 'GO_TAGS=integration' >> $GITHUB_ENV
+      - name: Pin the podinfo signing fixtures
+        # podinfo moved .notation and .cosign out of its root, which breaks the
+        # downloads in hack/ci/e2e.sh. The pattern no longer matches once the
+        # script uses the new signing/ paths: remove this step then.
+        run: |
+          podinfo=9f1d4aad36357429e07e3c3a46c89a5ebf2f637e
+          sed -i -E "s#podinfo/master/(\.notation|\.cosign)/#podinfo/${podinfo}/\1/#" hack/ci/e2e.sh
       - name: Run E2E tests
         env:
           SKIP_COSIGN_VERIFICATION: true
