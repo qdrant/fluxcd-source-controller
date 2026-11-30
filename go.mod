@@ -1,6 +1,6 @@
 module github.com/fluxcd/source-controller
 
-go 1.27.4
+go 1.27.0
 
 replace (
 	github.com/fluxcd/source-controller/api => ./api
